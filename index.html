@@ -840,7 +840,7 @@ body {
     width: 100%;
     padding: 15px 20px 40px;
 
-    background: #FFFFFF;
+    background: #F3F5F3;
 
     font-family: 'DM Sans', sans-serif;
 }
@@ -861,7 +861,7 @@ body {
 }
 
 
-/* NEW STACK CARD DESIGN */
+/* STACK CARD WITH POLYGON CUTTING */
 
 .czProcessCard {
     position: sticky;
@@ -876,48 +876,53 @@ body {
     justify-content: space-between;
 
     gap: 20px;
-    padding: 12px;
+
+    padding: 30px 25px 35px;
 
     background: #FFFFFF;
 
-    border: 1px solid #E2E5E2;
-
-    border-radius: 28px 6px 45px 6px;
+    border: none;
+    border-radius: 24px 24px 0 0;
 
     box-sizing: border-box;
+    overflow: hidden;
 
     z-index: calc(var(--step) + 1);
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        95% calc(100% - 9px),
+        90% 100%,
+        85% calc(100% - 9px),
+        80% 100%,
+        75% calc(100% - 9px),
+        70% 100%,
+        65% calc(100% - 9px),
+        60% 100%,
+        55% calc(100% - 9px),
+        50% 100%,
+        45% calc(100% - 9px),
+        40% 100%,
+        35% calc(100% - 9px),
+        30% 100%,
+        25% calc(100% - 9px),
+        20% 100%,
+        15% calc(100% - 9px),
+        10% 100%,
+        5% calc(100% - 9px),
+        0 100%
+    );
 }
 
 
-/* DIFFERENT IMAGE BACKGROUNDS */
+/* REMOVE OLD YELLOW DESIGN */
 
-.czProcessCard:nth-child(1) {
-    --image-bg: #EDF5EC;
-}
-
-.czProcessCard:nth-child(2) {
-    --image-bg: #F5F0E6;
-}
-
-.czProcessCard:nth-child(3) {
-    --image-bg: #EDF0FA;
-}
-
-.czProcessCard:nth-child(4) {
-    --image-bg: #E6F3F3;
-}
-
-.czProcessCard:nth-child(5) {
-    --image-bg: #F5EAF1;
-}
-
-.czProcessCard:nth-child(6) {
-    --image-bg: #FFF1DD;
-}
-
-.czProcessCard:nth-child(7) {
-    --image-bg: #E4F2E8;
+.czProcessCard::before,
+.czProcessCard::after {
+    content: none !important;
+    display: none !important;
 }
 
 
@@ -926,8 +931,6 @@ body {
 .czProcessText {
     flex: 1;
     min-width: 0;
-
-    padding: 18px;
 }
 
 
@@ -967,37 +970,44 @@ body {
 .czProcessDescription {
     max-width: 340px;
 
+    font-family: 'DM Sans', sans-serif;
+
     font-size: 15px;
     font-weight: 400;
 
     color: #626862;
 
     line-height: 1.5;
+
+    background: transparent;
+
+    padding: 0;
+    border: none;
+    clip-path: none;
 }
 
 
-/* NEW RIGHT IMAGE CONTAINER */
+/* RIGHT IMAGE - NO BACKGROUND */
 
 .czProcessImage {
     flex: 0 0 40%;
 
     width: 40%;
-    height: 225px;
+    height: 210px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    background: var(--image-bg, #EDF5EC);
+    background: transparent;
 
-    border-radius: 5px 5px 35px 5px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
 
-    overflow: hidden;
-
-    padding: 12px;
-
-    box-sizing: border-box;
+    padding: 0;
 }
+
 
 .czProcessImage img {
     display: block;
@@ -1006,6 +1016,8 @@ body {
     height: 100%;
 
     object-fit: contain;
+
+    background: transparent;
 
     pointer-events: none;
     user-select: none;
@@ -1021,7 +1033,8 @@ body {
         cubic-bezier(.22,1,.36,1) both;
 }
 
-.czProcessCard.czProcessVisible .czProcessImage img {
+
+.czProcessCard.czProcessVisible .czProcessImage {
     animation: czProcessImageIn .8s
         cubic-bezier(.22,1,.36,1) both;
 }
@@ -1072,14 +1085,11 @@ body {
 
         min-height: 190px;
 
-        padding: 7px;
-        gap: 5px;
+        padding: 18px 15px 28px;
 
-        border-radius: 22px 5px 35px 5px;
-    }
+        gap: 8px;
 
-    .czProcessText {
-        padding: 10px;
+        border-radius: 20px 20px 0 0;
     }
 
     .czProcessNumber {
@@ -1104,11 +1114,7 @@ body {
         flex-basis: 38%;
 
         width: 38%;
-        height: 174px;
-
-        padding: 6px;
-
-        border-radius: 4px 4px 28px 4px;
+        height: 145px;
     }
 }
 
@@ -1118,7 +1124,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
 
     .czProcessText,
-    .czProcessImage img {
+    .czProcessImage {
         animation: none !important;
     }
 
