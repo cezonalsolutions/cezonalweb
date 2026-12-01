@@ -377,7 +377,126 @@ body {
         transform: none !important;
     }
 }
+.czNewsStrip {
+    position: relative;
 
+    width: 100%;
+    height: 28px;
+
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+
+    background: #14213D;
+
+    overflow: hidden;
+
+    font-family: 'DM Sans', sans-serif;
+
+    isolation: isolate;
+}
+
+/* SCROLLING TRACK */
+
+.czNewsTrack {
+    display: flex;
+    align-items: center;
+
+    flex: 0 0 auto;
+
+    width: max-content;
+    min-width: 200%;
+
+    animation: czNewsMoving 24s linear infinite;
+
+    will-change: transform;
+}
+
+/* TEXT GROUP */
+
+.czNewsGroup {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    flex: 1 0 auto;
+
+    min-width: 100vw;
+
+    gap: 30px;
+    padding: 0 15px;
+
+    white-space: nowrap;
+
+    color: #FFFFFF;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    line-height: 1;
+    letter-spacing: .2px;
+}
+
+.czNewsGroup span {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* SEPARATOR */
+
+.czNewsStar {
+    color: #A8B8D8;
+    font-size: 10px;
+}
+
+/* SMOOTH SCROLLING */
+
+@keyframes czNewsMoving {
+
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .czNewsStrip {
+        height: 25px;
+    }
+
+    .czNewsGroup {
+        font-size: 11px;
+        gap: 22px;
+        padding: 0 11px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .czNewsTrack {
+        animation: none;
+        will-change: auto;
+        min-width: 0;
+    }
+
+    .czNewsStrip {
+        overflow-x: auto;
+    }
+
+    .czNewsGroup[aria-hidden="true"] {
+        display: none;
+    }
+}
 </style>
 
 </head>
@@ -563,7 +682,39 @@ body {
     </div>
 
 </section>
+<section class="czNewsStrip">
 
+    <div class="czNewsTrack">
+
+        <div class="czNewsGroup">
+
+            <span>Building the Future</span>
+            <span class="czNewsStar">✦</span>
+
+            <span>Innovation Beyond Boundaries</span>
+            <span class="czNewsStar">✦</span>
+
+            <span>Powered by Cezonal Solutions</span>
+            <span class="czNewsStar">✦</span>
+
+        </div>
+
+        <div class="czNewsGroup" aria-hidden="true">
+
+            <span>Building the Future</span>
+            <span class="czNewsStar">✦</span>
+
+            <span>Innovation Beyond Boundaries</span>
+            <span class="czNewsStar">✦</span>
+
+            <span>Powered by Cezonal Solutions</span>
+            <span class="czNewsStar">✦</span>
+
+        </div>
+
+    </div>
+
+</section>
 
 <script>
 
