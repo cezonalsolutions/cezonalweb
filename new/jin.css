@@ -967,7 +967,23 @@ body {
 
 
 
+.czOfficeImage {
+    display: block;
+    width: 100%;
+    max-width: 60px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 5px;
+    border: none;
+    box-shadow: none;
+}
 
+@media (max-width: 600px) {
+    .czOfficeImage {
+        max-width: 45px;
+        margin-bottom: 4px;
+    }
+}
 
 /* SERVICES MAIN SECTION */
 
