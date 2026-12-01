@@ -2276,6 +2276,633 @@ body {
 })();
 
 </script>
+<style>
+
+.czBehindSection {
+    width: 100%;
+    padding: 30px 15px 25px;
+    background: #F5F3EE;
+    font-family: 'DM Sans', sans-serif;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* SECTION HEADING */
+
+.czBehindHeading {
+    font-size: clamp(26px, 5vw, 45px);
+    font-weight: 700;
+    color: #17231B;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    margin: 0 0 15px;
+}
+
+.czBehindHeading span {
+    color: #07852D;
+}
+
+/* PHOTO STACK */
+
+.czBehindStack {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: 380px;
+    margin: 0 auto;
+    isolation: isolate;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* PHOTO FRAME */
+
+.czBehindPhoto {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+
+    width: 76%;
+    height: 310px;
+
+    padding: 12px 12px 0;
+
+    background: #FFFFFF;
+
+    border: 1px solid #E8E8E8;
+    border-radius: 4px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,.08);
+
+    box-sizing: border-box;
+
+    transform-origin: center center;
+
+    transition:
+        transform .6s cubic-bezier(.22,1,.36,1),
+        opacity .35s ease;
+
+    overflow: hidden;
+}
+
+/* IMAGE */
+
+.czBehindPhoto img {
+    display: block;
+    width: 100%;
+    height: calc(100% - 50px);
+
+    object-fit: cover;
+
+    background: #EEEEEE;
+
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+/* PHOTO CAPTION */
+
+.czBehindCaption {
+    width: 100%;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+    font-weight: 600;
+
+    color: #17231B;
+
+    text-align: center;
+}
+
+/* FRONT PHOTO */
+
+.czBehindPhoto.czBehindFront {
+    z-index: 3;
+
+    transform:
+        translateX(-50%)
+        translateY(15px)
+        rotate(-3deg);
+
+    cursor: grab;
+}
+
+/* LEFT BACK PHOTO */
+
+.czBehindPhoto.czBehindLeft {
+    z-index: 1;
+
+    transform:
+        translateX(-60%)
+        translateY(-5px)
+        rotate(-12deg);
+
+    pointer-events: none;
+}
+
+/* RIGHT BACK PHOTO */
+
+.czBehindPhoto.czBehindRight {
+    z-index: 2;
+
+    transform:
+        translateX(-40%)
+        translateY(0)
+        rotate(10deg);
+
+    pointer-events: none;
+}
+
+/* BEFORE SCROLL REVEAL */
+
+.czBehindStack.czBehindWaiting .czBehindPhoto {
+    transform:
+        translateX(-50%)
+        translateY(35px)
+        rotate(0deg);
+
+    opacity: 0;
+}
+
+/* SWIPE TEXT */
+
+.czBehindSwipeText {
+    text-align: center;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    color: #777777;
+
+    margin-top: 0;
+}
+
+.czBehindSwipeText span {
+    display: inline-block;
+    margin-left: 4px;
+
+    animation: czBehindHint 1.8s ease-in-out infinite;
+}
+
+@keyframes czBehindHint {
+    0%,100% {
+        transform: translateX(-3px);
+    }
+
+    50% {
+        transform: translateX(3px);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .czBehindSection {
+        padding: 25px 15px 20px;
+    }
+
+    .czBehindHeading {
+        font-size: 26px;
+        letter-spacing: -1px;
+        margin-bottom: 10px;
+    }
+
+    .czBehindStack {
+        height: 285px;
+        max-width: 380px;
+    }
+
+    .czBehindPhoto {
+        top: 18px;
+        width: 76%;
+        height: 230px;
+        padding: 9px 9px 0;
+    }
+
+    .czBehindPhoto img {
+        height: calc(100% - 40px);
+    }
+
+    .czBehindCaption {
+        height: 40px;
+        font-size: 19px;
+    }
+
+    .czBehindSwipeText {
+        font-size: 11px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .czBehindPhoto {
+        transition: none !important;
+    }
+
+    .czBehindSwipeText span {
+        animation: none !important;
+    }
+
+}
+
+</style>
+
+
+<!-- HANDWRITTEN CAPTION FONT -->
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
+
+
+<section class="czBehindSection">
+
+    <h2 class="czBehindHeading">
+        Behind the <span>Technology.</span>
+    </h2>
+
+
+    <div class="czBehindStack"
+         id="czBehindStack"
+         tabindex="0"
+         aria-label="Company photo gallery. Use left and right arrow keys to explore.">
+
+
+        <!-- PHOTO 01 -->
+
+        <article class="czBehindPhoto czBehindFront">
+
+            <img src="behind/1.png"
+                 alt="Our workspace"
+                 draggable="false">
+
+            <div class="czBehindCaption">
+                Where ideas come to life.
+            </div>
+
+        </article>
+
+
+        <!-- PHOTO 02 -->
+
+        <article class="czBehindPhoto czBehindRight">
+
+            <img src="behind/2.png"
+                 alt="Our team"
+                 draggable="false">
+
+            <div class="czBehindCaption">
+                Together, we create.
+            </div>
+
+        </article>
+
+
+        <!-- PHOTO 03 -->
+
+        <article class="czBehindPhoto czBehindLeft">
+
+            <img src="behind/3.png"
+                 alt="Our technology"
+                 draggable="false">
+
+            <div class="czBehindCaption">
+                Building something better.
+            </div>
+
+        </article>
+
+
+    </div>
+
+
+    <div class="czBehindSwipeText">
+        Swipe to explore our world <span>↔</span>
+    </div>
+
+</section>
+
+
+<script>
+
+(function () {
+
+    const stack = document.getElementById("czBehindStack");
+
+    if (!stack) return;
+
+    const photos = Array.from(
+        stack.querySelectorAll(".czBehindPhoto")
+    );
+
+    const total = photos.length;
+
+    if (total < 2) return;
+
+    let active = 0;
+    let startX = 0;
+    let startY = 0;
+    let moveX = 0;
+
+    let dragging = false;
+    let horizontal = false;
+    let busy = false;
+    let pointerId = null;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+
+    /* UPDATE PHOTO POSITIONS */
+
+    function updatePhotos() {
+
+        photos.forEach(function (photo, index) {
+
+            const position =
+                (index - active + total) % total;
+
+            photo.classList.remove(
+                "czBehindFront",
+                "czBehindLeft",
+                "czBehindRight"
+            );
+
+            photo.style.transform = "";
+            photo.style.transition = "";
+            photo.style.opacity = "";
+
+            if (position === 0) {
+
+                photo.classList.add("czBehindFront");
+
+            } else if (position === 1) {
+
+                photo.classList.add("czBehindRight");
+
+            } else {
+
+                photo.classList.add("czBehindLeft");
+
+            }
+
+            photo.setAttribute(
+                "aria-hidden",
+                position === 0 ? "false" : "true"
+            );
+
+        });
+
+    }
+
+
+    /* CHANGE FRONT PHOTO */
+
+    function changePhoto(direction) {
+
+        if (busy) return;
+
+        const next =
+            (active + direction + total) % total;
+
+        if (reducedMotion.matches) {
+
+            active = next;
+            updatePhotos();
+            return;
+
+        }
+
+        busy = true;
+
+        const front = photos[active];
+
+        const exitDirection = direction > 0 ? -1 : 1;
+
+        front.style.transition =
+            "transform .32s ease, opacity .32s ease";
+
+        front.style.transform =
+            `translateX(${exitDirection * 180 - 50}%)
+             rotate(${exitDirection * 25}deg)`;
+
+        front.style.opacity = "0";
+
+
+        setTimeout(function () {
+
+            active = next;
+
+            updatePhotos();
+
+            busy = false;
+
+        }, 320);
+
+    }
+
+
+    /* SWIPE START */
+
+    stack.addEventListener("pointerdown", function (e) {
+
+        if (busy || dragging) return;
+
+        if (e.pointerType === "mouse" && e.button !== 0) {
+            return;
+        }
+
+        if (!e.target.closest(".czBehindFront")) return;
+
+        startX = e.clientX;
+        startY = e.clientY;
+
+        moveX = 0;
+
+        dragging = true;
+        horizontal = false;
+
+        pointerId = e.pointerId;
+
+        stack.setPointerCapture(e.pointerId);
+
+    });
+
+
+    /* SWIPE MOVEMENT */
+
+    stack.addEventListener("pointermove", function (e) {
+
+        if (!dragging || busy ||
+            e.pointerId !== pointerId) return;
+
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        if (!horizontal) {
+
+            if (Math.abs(dy) > 10 &&
+                Math.abs(dy) > Math.abs(dx)) {
+
+                cancelSwipe();
+                return;
+
+            }
+
+            if (Math.abs(dx) < 8) return;
+
+            horizontal = true;
+
+        }
+
+        moveX = dx;
+
+        const front = photos[active];
+
+        front.style.transition = "none";
+
+        front.style.transform =
+            `translateX(calc(-50% + ${moveX}px))
+             translateY(15px)
+             rotate(${-3 + moveX * .06}deg)`;
+
+    });
+
+
+    /* SWIPE END */
+
+    stack.addEventListener("pointerup", function (e) {
+
+        if (!dragging ||
+            e.pointerId !== pointerId) return;
+
+        dragging = false;
+
+        photos[active].style.transition = "";
+
+        if (horizontal && moveX < -45) {
+
+            changePhoto(1);
+
+        } else if (horizontal && moveX > 45) {
+
+            changePhoto(-1);
+
+        } else {
+
+            updatePhotos();
+
+        }
+
+        moveX = 0;
+        horizontal = false;
+        pointerId = null;
+
+    });
+
+
+    /* CANCEL SWIPE */
+
+    function cancelSwipe() {
+
+        if (!dragging) return;
+
+        dragging = false;
+        horizontal = false;
+
+        moveX = 0;
+        pointerId = null;
+
+        updatePhotos();
+
+    }
+
+    stack.addEventListener(
+        "pointercancel",
+        cancelSwipe
+    );
+
+    stack.addEventListener(
+        "lostpointercapture",
+        cancelSwipe
+    );
+
+
+    /* DESKTOP KEYBOARD SUPPORT */
+
+    stack.addEventListener("keydown", function (e) {
+
+        if (e.key === "ArrowRight") {
+
+            e.preventDefault();
+            changePhoto(1);
+
+        }
+
+        if (e.key === "ArrowLeft") {
+
+            e.preventDefault();
+            changePhoto(-1);
+
+        }
+
+    });
+
+
+    /* SCROLL FAN REVEAL ANIMATION */
+
+    if ("IntersectionObserver" in window &&
+        !reducedMotion.matches) {
+
+        stack.classList.add("czBehindWaiting");
+
+        const observer = new IntersectionObserver(
+
+            function (entries) {
+
+                entries.forEach(function (entry) {
+
+                    if (entry.isIntersecting) {
+
+                        stack.classList.remove(
+                            "czBehindWaiting"
+                        );
+
+                        observer.unobserve(stack);
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.15
+            }
+
+        );
+
+        observer.observe(stack);
+
+    }
+
+
+    /* INITIALIZE */
+
+    updatePhotos();
+
+})();
+
+</script>
 <script>
 
 (function () {
