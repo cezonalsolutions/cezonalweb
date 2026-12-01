@@ -7,7 +7,7 @@
 
 <title>Cezonal Solutions Private Limited</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 
@@ -118,7 +118,6 @@ body {
     z-index: 1;
 
     width: 100%;
-
     margin-top: 25px;
 
     background: transparent;
@@ -131,15 +130,18 @@ body {
 .mobileScroll {
     --phone-width: 180px;
     --phone-height: 365px;
+    --label-height: 34px;
 
     width: 100%;
-    height: calc(var(--phone-height) / 2);
+
+    height: calc(
+        var(--phone-height) / 2 + var(--label-height)
+    );
 
     display: flex;
     align-items: flex-start;
 
     gap: 14px;
-
     padding: 0 15px;
 
     overflow-x: auto;
@@ -158,13 +160,11 @@ body {
 }
 
 
-/* FRAME ANIMATION WRAPPER */
+/* MOBILE FRAME WRAPPER */
 
 .mobileFrameWrap {
     flex: 0 0 var(--phone-width);
-
     width: var(--phone-width);
-    height: var(--phone-height);
 
     scroll-snap-align: start;
 
@@ -175,7 +175,35 @@ body {
 }
 
 
-/* EACH FRAME DELAY */
+/* APPLICATION NAME — NEW FONT & COLOR */
+
+.mobileAppName {
+    width: 100%;
+    height: var(--label-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 2px 8px;
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #FFDF70;
+
+    letter-spacing: -.3px;
+
+    text-align: center;
+    white-space: nowrap;
+
+    line-height: 1.1;
+}
+
+
+/* ENTRY ANIMATION DELAYS */
 
 .mobileFrameWrap:nth-child(1) {
     animation-delay: .05s;
@@ -205,17 +233,13 @@ body {
     animation-delay: .47s;
 }
 
-.mobileFrameWrap:nth-child(8) {
-    animation-delay: .54s;
-}
-
 
 /* WEBSITE OPEN ANIMATION */
 
 @keyframes phoneEntry {
 
     from {
-        transform: translate3d(0, 190px, 0);
+        transform: translate3d(0, 240px, 0);
     }
 
     to {
@@ -230,7 +254,7 @@ body {
     position: relative;
 
     width: 100%;
-    height: 100%;
+    height: var(--phone-height);
 
     padding: 5px;
 
@@ -277,10 +301,11 @@ body {
     border-radius: 20px;
 
     z-index: 2;
+    pointer-events: none;
 }
 
 
-/* SCREENSHOT IMAGE */
+/* APPLICATION SCREENSHOT */
 
 .mobileScreen img {
     display: block;
@@ -290,6 +315,11 @@ body {
 
     object-fit: cover;
     object-position: top center;
+
+    pointer-events: none;
+
+    -webkit-user-drag: none;
+    user-select: none;
 }
 
 
@@ -304,6 +334,7 @@ body {
     .mobileScroll {
         --phone-width: 150px;
         --phone-height: 305px;
+        --label-height: 30px;
 
         gap: 10px;
 
@@ -311,6 +342,10 @@ body {
         padding-right: 12px;
 
         scroll-padding-left: 12px;
+    }
+
+    .mobileAppName {
+        font-size: 13px;
     }
 
     .mobileFrame {
@@ -337,6 +372,10 @@ body {
     .mobileFrameWrap {
         animation: none !important;
     }
+
+    .mobileScroll {
+        transform: none !important;
+    }
 }
 
 </style>
@@ -353,98 +392,171 @@ body {
     </h1>
 
 
-    <!-- MOBILE FRAMES -->
-
     <div class="mobileSection" id="mobileSection">
 
         <div class="mobileScroll" id="mobileScroll">
 
-            <!-- MOBILE 1 -->
+
+            <!-- 1. E-COMMERCE -->
 
             <div class="mobileFrameWrap">
+
+                <div class="mobileAppName">
+                    E-Commerce
+                </div>
+
                 <div class="mobileFrame">
                     <div class="mobileScreen">
+
+                        <img src="apps/1.png"
+                             alt="E-Commerce"
+                             draggable="false">
+
                         <div class="mobileNotch"></div>
+
                     </div>
                 </div>
+
             </div>
 
 
-            <!-- MOBILE 2 -->
+            <!-- 2. FOOD DELIVERY -->
 
             <div class="mobileFrameWrap">
+
+                <div class="mobileAppName">
+                    Food Delivery
+                </div>
+
                 <div class="mobileFrame">
                     <div class="mobileScreen">
+
+                        <img src="apps/2.png"
+                             alt="Food Delivery"
+                             draggable="false">
+
                         <div class="mobileNotch"></div>
+
                     </div>
                 </div>
+
             </div>
 
 
-            <!-- MOBILE 3 -->
+            <!-- 3. URBAN SERVICES -->
 
             <div class="mobileFrameWrap">
+
+                <div class="mobileAppName">
+                    Urban Services
+                </div>
+
                 <div class="mobileFrame">
                     <div class="mobileScreen">
+
+                        <img src="apps/3.png"
+                             alt="Urban Services"
+                             draggable="false">
+
                         <div class="mobileNotch"></div>
+
                     </div>
                 </div>
+
             </div>
 
 
-            <!-- MOBILE 4 -->
+            <!-- 4. BRASS BUSINESS APP -->
 
             <div class="mobileFrameWrap">
+
+                <div class="mobileAppName">
+                    Brass Business App
+                </div>
+
                 <div class="mobileFrame">
                     <div class="mobileScreen">
+
+                        <img src="apps/4.png"
+                             alt="Brass Business App"
+                             draggable="false">
+
                         <div class="mobileNotch"></div>
+
                     </div>
                 </div>
+
             </div>
 
 
-            <!-- MOBILE 5 -->
+            <!-- 5. WORKSPACE -->
 
             <div class="mobileFrameWrap">
+
+                <div class="mobileAppName">
+                    Workspace
+                </div>
+
                 <div class="mobileFrame">
                     <div class="mobileScreen">
+
+                        <img src="apps/5.png"
+                             alt="Workspace"
+                             draggable="false">
+
                         <div class="mobileNotch"></div>
+
                     </div>
                 </div>
+
             </div>
 
 
-            <!-- MOBILE 6 -->
+            <!-- 6. DELIVERY PARTNER -->
 
             <div class="mobileFrameWrap">
+
+                <div class="mobileAppName">
+                    Delivery Partner
+                </div>
+
                 <div class="mobileFrame">
                     <div class="mobileScreen">
+
+                        <img src="apps/6.png"
+                             alt="Delivery Partner"
+                             draggable="false">
+
                         <div class="mobileNotch"></div>
+
                     </div>
                 </div>
+
             </div>
 
 
-            <!-- MOBILE 7 -->
+            <!-- 7. VENDOR APPLICATION -->
 
             <div class="mobileFrameWrap">
+
+                <div class="mobileAppName">
+                    Vendor Application
+                </div>
+
                 <div class="mobileFrame">
                     <div class="mobileScreen">
+
+                        <img src="apps/7.png"
+                             alt="Vendor Application"
+                             draggable="false">
+
                         <div class="mobileNotch"></div>
+
                     </div>
                 </div>
+
             </div>
 
-
-            <!-- MOBILE 8 -->
-
-            <div class="mobileFrameWrap">
-                <div class="mobileFrame">
-                    <div class="mobileScreen">
-                        <div class="mobileNotch"></div>
-                    </div>
-                </div>
-            </div>
 
         </div>
 
@@ -455,23 +567,21 @@ body {
 
 <script>
 
-/* SMOOTH SCROLL PARALLAX */
+/* SMOOTH VERTICAL SCROLL ANIMATION */
 
 (function () {
 
     const mobileScroll =
         document.getElementById("mobileScroll");
 
-    const companySection =
-        document.querySelector(".companySection");
-
-    if (!mobileScroll || !companySection) return;
+    if (!mobileScroll) return;
 
     const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     );
 
     let ticking = false;
+    let maxMove = mobileScroll.clientHeight;
 
     function updateFrames() {
 
@@ -479,6 +589,7 @@ body {
 
             mobileScroll.style.transform = "none";
             ticking = false;
+
             return;
         }
 
@@ -489,7 +600,7 @@ body {
 
         const moveY = Math.min(
             scrollY * 0.35,
-            mobileScroll.clientHeight
+            maxMove
         );
 
         mobileScroll.style.transform =
@@ -502,18 +613,34 @@ body {
 
         if (!ticking) {
 
-            requestAnimationFrame(updateFrames);
-
             ticking = true;
+
+            requestAnimationFrame(updateFrames);
         }
 
     }, { passive: true });
 
-    window.addEventListener("resize", updateFrames, {
-        passive: true
-    });
 
-    reducedMotion.addEventListener("change", updateFrames);
+    window.addEventListener("resize", function () {
+
+        maxMove = mobileScroll.clientHeight;
+
+        updateFrames();
+
+    }, { passive: true });
+
+
+    if (reducedMotion.addEventListener) {
+
+        reducedMotion.addEventListener(
+            "change",
+            updateFrames
+        );
+
+    } else if (reducedMotion.addListener) {
+
+        reducedMotion.addListener(updateFrames);
+    }
 
     updateFrames();
 
