@@ -1420,7 +1420,862 @@ body {
     </h2>
 
 </section>
+<style>
 
+/* SERVICES MAIN SECTION */
+
+.czServiceSection {
+    width: 100%;
+    padding: 10px 15px 30px;
+
+    background: #FFFFFF;
+
+    font-family: 'DM Sans', sans-serif;
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+
+/* HORIZONTAL CARD DECK */
+
+.czServiceDeck {
+    position: relative;
+
+    width: 100%;
+    max-width: 650px;
+
+    height: 300px;
+
+    margin: 0 auto;
+
+    isolation: isolate;
+
+    touch-action: pan-y;
+
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+
+/* SERVICE CARD */
+
+.czServiceCard {
+    position: absolute;
+
+    top: 15px;
+    left: 0;
+
+    width: calc(100% - 65px);
+    height: 260px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+    padding: 25px;
+
+    border-radius: 22px;
+    border: none;
+
+    box-sizing: border-box;
+
+    transform-origin: center center;
+
+    transition:
+        transform .55s cubic-bezier(.22,1,.36,1),
+        opacity .35s ease;
+
+    overflow: hidden;
+}
+
+
+/* DIFFERENT CARD COLORS */
+
+.czServiceCard:nth-child(1) {
+    background: #DDEFE0;
+}
+
+.czServiceCard:nth-child(2) {
+    background: #FFE9AC;
+}
+
+.czServiceCard:nth-child(3) {
+    background: #F5DCEB;
+}
+
+
+/* FRONT CARD */
+
+.czServiceCard.czServiceFront {
+    z-index: 3;
+
+    transform: translateX(0)
+               rotate(0deg)
+               scale(1);
+
+    opacity: 1;
+    pointer-events: auto;
+    cursor: grab;
+}
+
+
+/* SECOND CARD */
+
+.czServiceCard.czServiceMiddle {
+    z-index: 2;
+
+    transform: translateX(28px)
+               rotate(4deg)
+               scale(.97);
+
+    opacity: 1;
+    pointer-events: none;
+}
+
+
+/* THIRD CARD */
+
+.czServiceCard.czServiceBack {
+    z-index: 1;
+
+    transform: translateX(53px)
+               rotate(8deg)
+               scale(.93);
+
+    opacity: 1;
+    pointer-events: none;
+}
+
+
+/* LEFT SIDE TEXT */
+
+.czServiceText {
+    position: relative;
+
+    flex: 1;
+    min-width: 0;
+
+    z-index: 1;
+}
+
+
+/* SERVICE NUMBER */
+
+.czServiceNumber {
+    font-size: 11px;
+    font-weight: 600;
+
+    color: #52665A;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 15px;
+}
+
+
+/* SERVICE HEADING */
+
+.czServiceTitle {
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: clamp(24px, 4.5vw, 38px);
+    font-weight: 700;
+
+    color: #17231B;
+
+    letter-spacing: -.05em;
+    line-height: 1.1;
+
+    margin: 0 0 12px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* SUB TEXT */
+
+.czServiceDescription {
+    font-size: 13px;
+    font-weight: 400;
+
+    color: #52665A;
+
+    line-height: 1.5;
+
+    margin: 0;
+}
+
+
+/* RIGHT SIDE IMAGE */
+
+.czServiceImage {
+    flex: 0 0 40%;
+
+    width: 40%;
+    height: 190px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+
+    pointer-events: none;
+}
+
+.czServiceImage img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    background: transparent;
+
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+
+/* NAVIGATION */
+
+.czServiceNavigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    margin-top: 5px;
+}
+
+
+/* ARROW BUTTONS */
+
+.czServiceArrow {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #F3F5F3;
+    color: #17231B;
+
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.czServiceArrow svg {
+    width: 17px;
+    height: 17px;
+}
+
+.czServiceArrow:active {
+    transform: scale(.94);
+}
+
+
+/* PAGINATION DOTS */
+
+.czServiceDots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+}
+
+.czServiceDot {
+    width: 7px;
+    height: 7px;
+
+    padding: 0;
+
+    background: #D5D5D5;
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition:
+        width .3s ease,
+        background .3s ease;
+}
+
+.czServiceDot.czServiceDotActive {
+    width: 20px;
+    background: #07852D;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .czServiceSection {
+        padding: 5px 12px 25px;
+    }
+
+    .czServiceDeck {
+        height: 225px;
+    }
+
+    .czServiceCard {
+        top: 12px;
+
+        width: calc(100% - 45px);
+        height: 195px;
+
+        padding: 18px 14px;
+
+        gap: 5px;
+
+        border-radius: 18px;
+    }
+
+    .czServiceCard.czServiceMiddle {
+        transform: translateX(19px)
+                   rotate(4deg)
+                   scale(.97);
+    }
+
+    .czServiceCard.czServiceBack {
+        transform: translateX(36px)
+                   rotate(8deg)
+                   scale(.93);
+    }
+
+    .czServiceNumber {
+        font-size: 10px;
+        margin-bottom: 10px;
+    }
+
+    .czServiceTitle {
+        font-size: clamp(19px, 5.5vw, 27px);
+        margin-bottom: 8px;
+    }
+
+    .czServiceDescription {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .czServiceImage {
+        flex-basis: 38%;
+        width: 38%;
+        height: 140px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .czServiceCard,
+    .czServiceDot {
+        transition: none !important;
+    }
+}
+
+</style>
+
+
+<section class="czServiceSection">
+
+    <div class="czServiceDeck" id="czServiceDeck">
+
+
+        <!-- SERVICE 01 : POS BILLING MACHINE -->
+
+        <article class="czServiceCard czServiceFront">
+
+            <div class="czServiceText">
+
+                <div class="czServiceNumber">
+                    01 / 03
+                </div>
+
+                <h3 class="czServiceTitle">
+                    POS Billing Machine
+                </h3>
+
+                <p class="czServiceDescription">
+                    Smart billing, easy payments and
+                    seamless business management.
+                </p>
+
+            </div>
+
+            <div class="czServiceImage">
+
+                <img src="services/1.png"
+                     alt="POS Billing Machine"
+                     draggable="false">
+
+            </div>
+
+        </article>
+
+
+        <!-- SERVICE 02 : CUSTOMER SERVICE -->
+
+        <article class="czServiceCard czServiceMiddle">
+
+            <div class="czServiceText">
+
+                <div class="czServiceNumber">
+                    02 / 03
+                </div>
+
+                <h3 class="czServiceTitle">
+                    Customer Service
+                </h3>
+
+                <p class="czServiceDescription">
+                    Professional customer support
+                    for your business.
+                </p>
+
+            </div>
+
+            <div class="czServiceImage">
+
+                <img src="services/2.png"
+                     alt="Customer Service"
+                     draggable="false">
+
+            </div>
+
+        </article>
+
+
+        <!-- SERVICE 03 : APP AND WEBSITE DEVELOPMENT -->
+
+        <article class="czServiceCard czServiceBack">
+
+            <div class="czServiceText">
+
+                <div class="czServiceNumber">
+                    03 / 03
+                </div>
+
+                <h3 class="czServiceTitle">
+                    App & Website Development
+                </h3>
+
+                <p class="czServiceDescription">
+                    Building powerful applications
+                    and modern websites for your business.
+                </p>
+
+            </div>
+
+            <div class="czServiceImage">
+
+                <img src="services/3.png"
+                     alt="App and Website Development"
+                     draggable="false">
+
+            </div>
+
+        </article>
+
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="czServiceNavigation">
+
+        <button type="button"
+                class="czServiceArrow"
+                id="czServicePrev"
+                aria-label="Previous service">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M15 18l-6-6 6-6"/>
+
+            </svg>
+
+        </button>
+
+
+        <div class="czServiceDots">
+
+            <button type="button"
+                    class="czServiceDot czServiceDotActive"
+                    aria-label="POS Billing Machine">
+            </button>
+
+            <button type="button"
+                    class="czServiceDot"
+                    aria-label="Customer Service">
+            </button>
+
+            <button type="button"
+                    class="czServiceDot"
+                    aria-label="App and Website Development">
+            </button>
+
+        </div>
+
+
+        <button type="button"
+                class="czServiceArrow"
+                id="czServiceNext"
+                aria-label="Next service">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M9 18l6-6-6-6"/>
+
+            </svg>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<script>
+
+(function () {
+
+    const deck = document.getElementById("czServiceDeck");
+
+    if (!deck) return;
+
+    const section = deck.closest(".czServiceSection");
+
+    const cards = Array.from(
+        deck.querySelectorAll(".czServiceCard")
+    );
+
+    const dots = Array.from(
+        section.querySelectorAll(".czServiceDot")
+    );
+
+    const prev = document.getElementById("czServicePrev");
+    const next = document.getElementById("czServiceNext");
+
+    const total = cards.length;
+
+    if (!total) return;
+
+    let active = 0;
+    let startX = 0;
+    let startY = 0;
+    let moveX = 0;
+
+    let dragging = false;
+    let horizontal = false;
+    let busy = false;
+    let pointerId = null;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+
+    /* UPDATE CARD STACK */
+
+    function updateCards() {
+
+        cards.forEach(function (card, index) {
+
+            const position =
+                (index - active + total) % total;
+
+            card.classList.remove(
+                "czServiceFront",
+                "czServiceMiddle",
+                "czServiceBack"
+            );
+
+            card.style.transform = "";
+            card.style.opacity = "";
+            card.style.transition = "";
+
+            if (position === 0) {
+
+                card.classList.add("czServiceFront");
+
+            } else if (position === 1) {
+
+                card.classList.add("czServiceMiddle");
+
+            } else {
+
+                card.classList.add("czServiceBack");
+
+            }
+
+            card.setAttribute(
+                "aria-hidden",
+                position === 0 ? "false" : "true"
+            );
+
+        });
+
+
+        dots.forEach(function (dot, index) {
+
+            dot.classList.toggle(
+                "czServiceDotActive",
+                index === active
+            );
+
+            dot.setAttribute(
+                "aria-pressed",
+                index === active ? "true" : "false"
+            );
+
+        });
+
+    }
+
+
+    /* CHANGE SERVICE */
+
+    function changeService(index, direction) {
+
+        if (busy) return;
+
+        const target =
+            (index + total) % total;
+
+        if (target === active) {
+
+            updateCards();
+            return;
+
+        }
+
+        if (reducedMotion.matches) {
+
+            active = target;
+            updateCards();
+            return;
+
+        }
+
+        busy = true;
+
+        const front = cards[active];
+
+        front.style.transition =
+            "transform .3s ease, opacity .3s ease";
+
+        front.style.transform =
+            `translateX(${direction * 110}%) ` +
+            `rotate(${direction * 12}deg)`;
+
+        front.style.opacity = "0";
+
+
+        setTimeout(function () {
+
+            front.style.transition = "none";
+
+            active = target;
+
+            updateCards();
+
+            busy = false;
+
+        }, 300);
+
+    }
+
+
+    /* NEXT AND PREVIOUS BUTTONS */
+
+    next.addEventListener("click", function () {
+
+        changeService(active + 1, -1);
+
+    });
+
+    prev.addEventListener("click", function () {
+
+        changeService(active - 1, 1);
+
+    });
+
+
+    /* PAGINATION */
+
+    dots.forEach(function (dot, index) {
+
+        dot.addEventListener("click", function () {
+
+            changeService(
+                index,
+                index > active ? -1 : 1
+            );
+
+        });
+
+    });
+
+
+    /* START SWIPE */
+
+    deck.addEventListener("pointerdown", function (e) {
+
+        if (busy || dragging) return;
+
+        if (e.pointerType === "mouse" && e.button !== 0) {
+            return;
+        }
+
+        if (!e.target.closest(".czServiceFront")) {
+            return;
+        }
+
+        startX = e.clientX;
+        startY = e.clientY;
+
+        moveX = 0;
+
+        dragging = true;
+        horizontal = false;
+        pointerId = e.pointerId;
+
+        deck.setPointerCapture(e.pointerId);
+
+    });
+
+
+    /* DRAG CARD */
+
+    deck.addEventListener("pointermove", function (e) {
+
+        if (!dragging || busy ||
+            e.pointerId !== pointerId) return;
+
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        if (!horizontal) {
+
+            if (Math.abs(dy) > 10 &&
+                Math.abs(dy) > Math.abs(dx)) {
+
+                cancelSwipe();
+                return;
+
+            }
+
+            if (Math.abs(dx) < 8) return;
+
+            horizontal = true;
+
+        }
+
+        moveX = dx;
+
+        const front = cards[active];
+
+        front.style.transition = "none";
+
+        front.style.transform =
+            `translateX(${moveX}px) ` +
+            `rotate(${moveX * .035}deg)`;
+
+    });
+
+
+    /* END SWIPE */
+
+    deck.addEventListener("pointerup", function (e) {
+
+        if (!dragging ||
+            e.pointerId !== pointerId) return;
+
+        dragging = false;
+
+        cards[active].style.transition = "";
+
+        if (horizontal && moveX < -45) {
+
+            changeService(active + 1, -1);
+
+        } else if (horizontal && moveX > 45) {
+
+            changeService(active - 1, 1);
+
+        } else {
+
+            updateCards();
+
+        }
+
+        moveX = 0;
+        horizontal = false;
+        pointerId = null;
+
+    });
+
+
+    /* CANCEL SWIPE */
+
+    function cancelSwipe() {
+
+        if (!dragging) return;
+
+        dragging = false;
+        horizontal = false;
+
+        moveX = 0;
+        pointerId = null;
+
+        updateCards();
+
+    }
+
+    deck.addEventListener(
+        "pointercancel",
+        cancelSwipe
+    );
+
+    deck.addEventListener(
+        "lostpointercapture",
+        cancelSwipe
+    );
+
+
+    /* INITIALIZE */
+
+    updateCards();
+
+})();
+
+</script>
 <script>
 
 (function () {
