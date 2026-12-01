@@ -497,6 +497,93 @@ body {
         display: none;
     }
 }
+
+.czDesignSection {
+    width: 100%;
+    padding: 45px 25px;
+
+    background: #FFFFFF;
+
+    overflow: hidden;
+
+    font-family: 'DM Sans', sans-serif;
+}
+
+.czDesignLabel {
+    font-size: 11px;
+    font-weight: 600;
+
+    color: #999999;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.czDesignHeading {
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: clamp(48px, 9vw, 110px);
+    font-weight: 700;
+
+    line-height: 1.05;
+    letter-spacing: -.065em;
+}
+
+.czDesignHeading span {
+    display: block;
+
+    opacity: 0;
+    transform: translateY(35px);
+
+    transition:
+        transform .8s cubic-bezier(.22,1,.36,1),
+        opacity .8s ease;
+}
+
+.czDesignHeading span:first-child {
+    color: #171717;
+}
+
+.czDesignHeading span:last-child {
+    color: #07852D;
+
+    transition-delay: .15s;
+}
+
+/* SCROLL REVEAL */
+
+.czDesignSection.czVisible .czDesignHeading span {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .czDesignSection {
+        padding: 30px 18px;
+    }
+
+    .czDesignHeading {
+        font-size: clamp(42px, 12vw, 65px);
+    }
+
+    .czDesignLabel {
+        font-size: 10px;
+        margin-bottom: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .czDesignHeading span {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
 </style>
 
 </head>
@@ -733,6 +820,18 @@ body {
     </div>
 
 </section>
+<section class="czDesignSection">
+
+    <div class="czDesignLabel">
+        CEZONAL SOLUTIONS
+    </div>
+
+    <h2 class="czDesignHeading">
+        <span>We Design.</span>
+        <span>We Run.</span>
+    </h2>
+
+</section>
 <script>
 
 /* SMOOTH VERTICAL SCROLL ANIMATION */
@@ -815,6 +914,44 @@ body {
 })();
 
 </script>
+<script>
 
+(function () {
+
+    const section = document.querySelector(
+        ".czDesignSection"
+    );
+
+    if (!section) return;
+
+    if (!("IntersectionObserver" in window)) {
+        section.classList.add("czVisible");
+        return;
+    }
+
+    const observer = new IntersectionObserver(
+        function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+                    section.classList.add("czVisible");
+                } else {
+                    section.classList.remove("czVisible");
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.15
+        }
+    );
+
+    observer.observe(section);
+
+})();
+
+</script>
 </body>
 </html>
