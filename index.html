@@ -839,9 +839,7 @@ body {
 .czProcessSection {
     width: 100%;
     padding: 15px 20px 40px;
-
     background: #F3F5F3;
-
     font-family: 'DM Sans', sans-serif;
 }
 
@@ -851,12 +849,10 @@ body {
 .czProcessStack {
     width: 100%;
     max-width: 1100px;
-
     margin: 0 auto;
 
     display: flex;
     flex-direction: column;
-
     gap: 20px;
 }
 
@@ -865,7 +861,6 @@ body {
 
 .czProcessCard {
     position: sticky;
-
     top: calc(20px + var(--step) * 8px);
 
     width: 100%;
@@ -876,7 +871,6 @@ body {
     justify-content: space-between;
 
     gap: 20px;
-
     padding: 30px 25px 35px;
 
     background: #FFFFFF;
@@ -917,7 +911,7 @@ body {
 }
 
 
-/* REMOVE OLD YELLOW DESIGN */
+/* REMOVE OLD DECORATIONS */
 
 .czProcessCard::before,
 .czProcessCard::after {
@@ -943,7 +937,6 @@ body {
     color: #07852D;
 
     letter-spacing: 1.5px;
-
     margin-bottom: 12px;
 }
 
@@ -984,6 +977,25 @@ body {
     padding: 0;
     border: none;
     clip-path: none;
+}
+
+
+/* NEW PINK WORD HIGHLIGHT */
+
+.czProcessDescription .czPinkHighlight {
+    color: #FF007F;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 600;
+
+    background: transparent;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: 0;
 }
 
 
@@ -1086,7 +1098,6 @@ body {
         min-height: 190px;
 
         padding: 18px 15px 28px;
-
         gap: 8px;
 
         border-radius: 20px 20px 0 0;
@@ -1157,8 +1168,10 @@ body {
                 </h2>
 
                 <p class="czProcessDescription">
-                    Every innovation begins with an idea.
-                    We turn possibilities into opportunities.
+                    Every <span class="czPinkHighlight">innovation</span>
+                    begins with an idea.
+                    We turn possibilities into
+                    <span class="czPinkHighlight">opportunities.</span>
                 </p>
 
             </div>
@@ -1185,8 +1198,10 @@ body {
                 </h2>
 
                 <p class="czProcessDescription">
-                    We create a clear roadmap to turn
-                    ideas into successful products.
+                    We create a
+                    <span class="czPinkHighlight">clear roadmap</span>
+                    to turn ideas into
+                    <span class="czPinkHighlight">successful products.</span>
                 </p>
 
             </div>
@@ -1214,7 +1229,7 @@ body {
 
                 <p class="czProcessDescription">
                     We design simple, beautiful and
-                    meaningful digital experiences.
+                    <span class="czPinkHighlight">meaningful digital experiences.</span>
                 </p>
 
             </div>
@@ -1241,8 +1256,9 @@ body {
                 </h2>
 
                 <p class="czProcessDescription">
-                    We transform designs into powerful,
-                    reliable software applications.
+                    We transform designs into
+                    <span class="czPinkHighlight">powerful, reliable software</span>
+                    applications.
                 </p>
 
             </div>
@@ -1269,8 +1285,9 @@ body {
                 </h2>
 
                 <p class="czProcessDescription">
-                    We test every detail for quality,
-                    security and smooth performance.
+                    We test every detail for
+                    <span class="czPinkHighlight">quality, security</span>
+                    and smooth performance.
                 </p>
 
             </div>
@@ -1297,8 +1314,10 @@ body {
                 </h2>
 
                 <p class="czProcessDescription">
-                    We bring our technology into
-                    the real world.
+                    We bring our
+                    <span class="czPinkHighlight">technology</span>
+                    into the
+                    <span class="czPinkHighlight">real world.</span>
                 </p>
 
             </div>
@@ -1325,8 +1344,9 @@ body {
                 </h2>
 
                 <p class="czProcessDescription">
-                    We run, maintain, improve and
-                    scale our digital platforms.
+                    We run, maintain,
+                    <span class="czPinkHighlight">improve and scale</span>
+                    our digital platforms.
                 </p>
 
             </div>
