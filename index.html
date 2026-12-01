@@ -2577,20 +2577,257 @@ body {
     user-select: none;
     -webkit-user-drag: none;
 }
+.czTeamBanner {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    background: #FFFFFF;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* BACKGROUND TEXT */
+
+.czTeamBackgroundText {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(70px, 13vw, 180px);
+    font-weight: 900;
+
+    color: #DCEFE1;
+
+    letter-spacing: -5px;
+    line-height: 1;
+    white-space: nowrap;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* TEAM IMAGE */
+
+.czTeamBanner img {
+    position: relative;
+    display: block;
+
+    width: 60%;
+    max-width: 800px;
+    height: auto;
+
+    object-fit: contain;
+    z-index: 1;
+}
+
+/* MOBILE VIEW */
+
+@media (max-width: 600px) {
+
+    .czTeamBackgroundText {
+        font-size: 17vw;
+        letter-spacing: -2px;
+        top: 8%;
+    }
+
+    .czTeamBanner img {
+        width: 100%;
+        max-width: none;
+    }
+
+}
 
 </style>
 
 
-<section class="czFlexBanner">
+<style>
+
+.czTeamBanner {
+    position: relative;
+    width: 100%;
+    padding: 35px 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #FFFFFF;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
+/* TEAM IMAGE */
+
+.czTeamBanner img {
+    position: relative;
+    display: block;
+
+    width: 55%;
+    max-width: 700px;
+    height: auto;
+
+    object-fit: contain;
+
+    z-index: 2;
+}
+
+
+/* ROTATING TEXT */
+
+.czTeamOrbit {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.czTeamOrbitLetter {
+    position: absolute;
+
+    left: 50%;
+    top: 55%;
+
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: clamp(35px, 6vw, 85px);
+    font-weight: 700;
+
+    color: #DCEFE1;
+
+    line-height: 1;
+    white-space: pre;
+
+    will-change: transform;
+}
+
+
+/* MOBILE VIEW */
+
+@media (max-width: 600px) {
+
+    .czTeamBanner {
+        padding: 20px 0;
+    }
+
+    .czTeamBanner img {
+        width: 85%;
+        max-width: none;
+    }
+
+    .czTeamOrbitLetter {
+        font-size: 9vw;
+    }
+
+}
+
+</style>
+
+
+<section class="czTeamBanner" id="czTeamBanner">
 
     <img src="gang.webp"
-         alt="Cezonal Solutions"
-         loading="lazy"
+         alt="Our Team"
          draggable="false">
+
+    <div class="czTeamOrbit"
+         id="czTeamOrbit"
+         aria-hidden="true">
+    </div>
 
 </section>
 
 
+<script>
+
+(function () {
+
+    const banner =
+        document.getElementById("czTeamBanner");
+
+    const orbit =
+        document.getElementById("czTeamOrbit");
+
+    if (!banner || !orbit) return;
+
+    /* NO DOTS */
+
+    const text = "OUR TEAM   OUR TEAM   ";
+
+    orbit.innerHTML = "";
+
+    const letters = Array.from(text).map(char => {
+
+        const span = document.createElement("span");
+
+        span.className = "czTeamOrbitLetter";
+        span.textContent = char;
+
+        orbit.appendChild(span);
+
+        return span;
+
+    });
+
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+
+    function rotate(time) {
+
+        const width = banner.clientWidth;
+        const height = banner.clientHeight;
+
+        const radiusX = Math.min(width * 0.43, 480);
+        const radiusY = height * 0.13;
+
+        const rotation = reducedMotion.matches
+            ? 0
+            : time * 0.00045;
+
+
+        letters.forEach((letter, index) => {
+
+            const angle =
+                rotation +
+                index * Math.PI * 2 / letters.length;
+
+            const depth = Math.cos(angle);
+
+            const x = Math.sin(angle) * radiusX;
+            const y = depth * radiusY;
+
+            const scale = 0.75 + depth * 0.25;
+
+            letter.style.transform = `
+                translate(-50%, -50%)
+                translate3d(${x}px, ${y}px, 0)
+                scale(${scale})
+            `;
+
+            letter.style.zIndex =
+                depth > 0 ? 3 : 1;
+
+            letter.style.opacity =
+                depth > 0 ? 1 : 0.45;
+
+        });
+
+        requestAnimationFrame(rotate);
+
+    }
+
+    requestAnimationFrame(rotate);
+
+})();
+
+</script>
 <style>
 
 .czBehindSection {
@@ -4261,6 +4498,19 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     }
 
 }
+/* LAPTOP VIEW ONLY */
+
+@media (min-width: 1024px) {
+
+    .czFlexBanner img[src="gang.webp"] {
+        width: 60%;
+        max-width: 800px;
+        height: auto;
+        object-fit: contain;
+        margin: 0 auto;
+    }
+
+}
 
 </style>
 
@@ -4527,6 +4777,6 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 </script>
 
 <div id="chatbot"></div>
-<script src="chatbot.js?v=4"></script>
+<script src="chatbot.js"></script>
 </body>
 </html>
