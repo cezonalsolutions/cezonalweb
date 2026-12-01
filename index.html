@@ -2646,6 +2646,11 @@ body {
 
 <style>
 
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap');
+
+
+/* TEAM SECTION */
+
 .czTeamBanner {
     position: relative;
     width: 100%;
@@ -2674,10 +2679,13 @@ body {
     object-fit: contain;
 
     z-index: 2;
+
+    user-select: none;
+    -webkit-user-drag: none;
 }
 
 
-/* ROTATING TEXT */
+/* ROTATING TEXT CONTAINER */
 
 .czTeamOrbit {
     position: absolute;
@@ -2687,26 +2695,31 @@ body {
     user-select: none;
 }
 
+
+/* NEW FONT - MONTSERRAT */
+
 .czTeamOrbitLetter {
     position: absolute;
 
     left: 50%;
     top: 55%;
 
-    font-family: 'Josefin Sans', sans-serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: clamp(35px, 6vw, 85px);
-    font-weight: 700;
+    font-weight: 900;
 
-    color: #DCEFE1;
+    color: rgba(7, 133, 45, 0.55);
+
+    -webkit-text-stroke: 1px rgba(7, 133, 45, 0.35);
 
     line-height: 1;
     white-space: pre;
 
-    will-change: transform;
+    will-change: transform, opacity;
 }
 
 
-/* MOBILE VIEW */
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 600px) {
 
@@ -2721,12 +2734,16 @@ body {
 
     .czTeamOrbitLetter {
         font-size: 9vw;
+
+        -webkit-text-stroke: .5px rgba(7, 133, 45, 0.35);
     }
 
 }
 
 </style>
 
+
+<!-- TEAM SECTION -->
 
 <section class="czTeamBanner" id="czTeamBanner">
 
@@ -2754,11 +2771,15 @@ body {
 
     if (!banner || !orbit) return;
 
-    /* NO DOTS */
 
-    const text = "OUR TEAM   OUR TEAM   ";
+    /* ROTATING TEXT */
+
+    const text = "OUR TEAM INFO   OUR TEAM INFO   ";
 
     orbit.innerHTML = "";
+
+
+    /* CREATE LETTERS */
 
     const letters = Array.from(text).map(char => {
 
@@ -2774,10 +2795,14 @@ body {
     });
 
 
+    /* ACCESSIBILITY */
+
     const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     );
 
+
+    /* SMOOTH GLOBE ROTATION */
 
     function rotate(time) {
 
@@ -2786,6 +2811,9 @@ body {
 
         const radiusX = Math.min(width * 0.43, 480);
         const radiusY = height * 0.13;
+
+
+        /* ROTATION SPEED */
 
         const rotation = reducedMotion.matches
             ? 0
@@ -2798,6 +2826,7 @@ body {
                 rotation +
                 index * Math.PI * 2 / letters.length;
 
+
             const depth = Math.cos(angle);
 
             const x = Math.sin(angle) * radiusX;
@@ -2805,23 +2834,32 @@ body {
 
             const scale = 0.75 + depth * 0.25;
 
+
             letter.style.transform = `
                 translate(-50%, -50%)
                 translate3d(${x}px, ${y}px, 0)
                 scale(${scale})
             `;
 
+
+            /* FRONT AND BACK LAYERS */
+
             letter.style.zIndex =
                 depth > 0 ? 3 : 1;
+
+
+            /* TRANSPARENCY */
 
             letter.style.opacity =
                 depth > 0 ? 1 : 0.45;
 
         });
 
+
         requestAnimationFrame(rotate);
 
     }
+
 
     requestAnimationFrame(rotate);
 
