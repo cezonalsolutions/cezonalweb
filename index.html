@@ -841,6 +841,7 @@ body {
     padding: 15px 20px 40px;
 
     background: #FFFFFF;
+
     font-family: 'DM Sans', sans-serif;
 }
 
@@ -850,6 +851,7 @@ body {
 .czProcessStack {
     width: 100%;
     max-width: 1100px;
+
     margin: 0 auto;
 
     display: flex;
@@ -859,10 +861,11 @@ body {
 }
 
 
-/* INDIVIDUAL STACK CARD */
+/* NEW STACK CARD DESIGN */
 
 .czProcessCard {
     position: sticky;
+
     top: calc(20px + var(--step) * 8px);
 
     width: 100%;
@@ -873,43 +876,48 @@ body {
     justify-content: space-between;
 
     gap: 20px;
-    padding: 30px;
+    padding: 12px;
 
-    background: #F3F6F3;
-    border-radius: 22px;
+    background: #FFFFFF;
+
+    border: 1px solid #E2E5E2;
+
+    border-radius: 28px 6px 45px 6px;
+
+    box-sizing: border-box;
 
     z-index: calc(var(--step) + 1);
 }
 
 
-/* DIFFERENT LIGHT BACKGROUNDS */
+/* DIFFERENT IMAGE BACKGROUNDS */
 
 .czProcessCard:nth-child(1) {
-    background: #EDF5EC;
+    --image-bg: #EDF5EC;
 }
 
 .czProcessCard:nth-child(2) {
-    background: #F5F0E6;
+    --image-bg: #F5F0E6;
 }
 
 .czProcessCard:nth-child(3) {
-    background: #EDF0FA;
+    --image-bg: #EDF0FA;
 }
 
 .czProcessCard:nth-child(4) {
-    background: #E6F3F3;
+    --image-bg: #E6F3F3;
 }
 
 .czProcessCard:nth-child(5) {
-    background: #F5EAF1;
+    --image-bg: #F5EAF1;
 }
 
 .czProcessCard:nth-child(6) {
-    background: #FFF1DD;
+    --image-bg: #FFF1DD;
 }
 
 .czProcessCard:nth-child(7) {
-    background: #E4F2E8;
+    --image-bg: #E4F2E8;
 }
 
 
@@ -918,6 +926,8 @@ body {
 .czProcessText {
     flex: 1;
     min-width: 0;
+
+    padding: 18px;
 }
 
 
@@ -966,17 +976,27 @@ body {
 }
 
 
-/* RIGHT IMAGE AREA */
+/* NEW RIGHT IMAGE CONTAINER */
 
 .czProcessImage {
     flex: 0 0 40%;
 
     width: 40%;
-    height: 210px;
+    height: 225px;
 
     display: flex;
     align-items: center;
     justify-content: center;
+
+    background: var(--image-bg, #EDF5EC);
+
+    border-radius: 5px 5px 35px 5px;
+
+    overflow: hidden;
+
+    padding: 12px;
+
+    box-sizing: border-box;
 }
 
 .czProcessImage img {
@@ -989,6 +1009,7 @@ body {
 
     pointer-events: none;
     user-select: none;
+
     -webkit-user-drag: none;
 }
 
@@ -1000,12 +1021,14 @@ body {
         cubic-bezier(.22,1,.36,1) both;
 }
 
-.czProcessCard.czProcessVisible .czProcessImage {
+.czProcessCard.czProcessVisible .czProcessImage img {
     animation: czProcessImageIn .8s
         cubic-bezier(.22,1,.36,1) both;
 }
 
+
 @keyframes czProcessTextIn {
+
     from {
         opacity: 0;
         transform: translateY(20px);
@@ -1017,7 +1040,9 @@ body {
     }
 }
 
+
 @keyframes czProcessImageIn {
+
     from {
         opacity: 0;
         transform: translateX(25px);
@@ -1047,10 +1072,14 @@ body {
 
         min-height: 190px;
 
-        padding: 18px 15px;
-        gap: 8px;
+        padding: 7px;
+        gap: 5px;
 
-        border-radius: 18px;
+        border-radius: 22px 5px 35px 5px;
+    }
+
+    .czProcessText {
+        padding: 10px;
     }
 
     .czProcessNumber {
@@ -1060,6 +1089,7 @@ body {
 
     .czProcessTitle {
         font-size: clamp(21px, 6.2vw, 32px);
+
         margin-bottom: 8px;
 
         overflow-wrap: anywhere;
@@ -1072,8 +1102,13 @@ body {
 
     .czProcessImage {
         flex-basis: 38%;
+
         width: 38%;
-        height: 145px;
+        height: 174px;
+
+        padding: 6px;
+
+        border-radius: 4px 4px 28px 4px;
     }
 }
 
@@ -1083,7 +1118,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
 
     .czProcessText,
-    .czProcessImage {
+    .czProcessImage img {
         animation: none !important;
     }
 
@@ -1123,8 +1158,7 @@ body {
             </div>
 
             <div class="czProcessImage">
-                <img src="process/1.png"
-                     alt="Idea">
+                <img src="process/1.png" alt="Idea">
             </div>
 
         </article>
@@ -1152,8 +1186,7 @@ body {
             </div>
 
             <div class="czProcessImage">
-                <img src="process/2.png"
-                     alt="Planning">
+                <img src="process/2.png" alt="Planning">
             </div>
 
         </article>
@@ -1181,8 +1214,7 @@ body {
             </div>
 
             <div class="czProcessImage">
-                <img src="process/3.png"
-                     alt="Design">
+                <img src="process/3.png" alt="Design">
             </div>
 
         </article>
@@ -1210,8 +1242,7 @@ body {
             </div>
 
             <div class="czProcessImage">
-                <img src="process/4.png"
-                     alt="Development">
+                <img src="process/4.png" alt="Development">
             </div>
 
         </article>
@@ -1239,8 +1270,7 @@ body {
             </div>
 
             <div class="czProcessImage">
-                <img src="process/5.png"
-                     alt="Testing">
+                <img src="process/5.png" alt="Testing">
             </div>
 
         </article>
@@ -1268,8 +1298,7 @@ body {
             </div>
 
             <div class="czProcessImage">
-                <img src="process/6.png"
-                     alt="Launch">
+                <img src="process/6.png" alt="Launch">
             </div>
 
         </article>
@@ -1297,8 +1326,7 @@ body {
             </div>
 
             <div class="czProcessImage">
-                <img src="process/7.png"
-                     alt="Operations">
+                <img src="process/7.png" alt="Operations">
             </div>
 
         </article>
