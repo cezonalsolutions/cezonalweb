@@ -1,6 +1,4 @@
-<div id="chatbot"></div>
 
-<script>
 
 (function () {
 
@@ -169,4 +167,3 @@
 
 })();
 
-</script>
