@@ -2563,7 +2563,333 @@ body {
          draggable="false">
 
 </section>
-<!-- HANDWRITTEN CAPTION FONT -->
+
+
+<style>
+
+.czBehindSection {
+    width: 100%;
+    padding: 30px 15px 25px;
+
+    background: transparent;
+
+    font-family: 'DM Sans', sans-serif;
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+
+/* SECTION HEADING */
+
+.czBehindHeading {
+    font-size: clamp(26px, 5vw, 45px);
+    font-weight: 700;
+
+    color: #17231B;
+
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+
+    margin: 0 0 15px;
+}
+
+.czBehindHeading span {
+    color: #07852D;
+}
+
+
+/* PHOTO STACK */
+
+.czBehindStack {
+    position: relative;
+
+    width: 100%;
+    max-width: 500px;
+    height: 380px;
+
+    margin: 0 auto;
+
+    isolation: isolate;
+    touch-action: pan-y;
+
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+
+/* PHOTO FRAME */
+
+.czBehindPhoto {
+    position: absolute;
+
+    top: 25px;
+    left: 50%;
+
+    width: 76%;
+    height: 310px;
+
+    padding: 12px 12px 0;
+
+    background: #FFFFFF;
+
+    border: 1px solid #E8E8E8;
+    border-radius: 4px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,.08);
+
+    box-sizing: border-box;
+
+    transform-origin: center center;
+
+    transition:
+        transform .7s cubic-bezier(.22,1,.36,1),
+        opacity .4s ease;
+
+    overflow: hidden;
+}
+
+
+/* PHOTO IMAGE */
+
+.czBehindPhoto img {
+    display: block;
+
+    width: 100%;
+    height: calc(100% - 50px);
+
+    object-fit: cover;
+
+    background: #F5F5F5;
+
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+
+/* HANDWRITTEN CAPTION */
+
+.czBehindCaption {
+    width: 100%;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+    font-weight: 600;
+
+    color: #17231B;
+
+    text-align: center;
+}
+
+
+/* FRONT PHOTO */
+
+.czBehindPhoto.czBehindFront {
+    z-index: 3;
+
+    transform:
+        translateX(-50%)
+        translateY(15px)
+        rotate(-3deg);
+
+    cursor: grab;
+}
+
+
+/* LEFT PHOTO */
+
+.czBehindPhoto.czBehindLeft {
+    z-index: 1;
+
+    transform:
+        translateX(-60%)
+        translateY(-5px)
+        rotate(-12deg);
+
+    pointer-events: none;
+}
+
+
+/* RIGHT PHOTO */
+
+.czBehindPhoto.czBehindRight {
+    z-index: 2;
+
+    transform:
+        translateX(-40%)
+        translateY(0)
+        rotate(10deg);
+
+    pointer-events: none;
+}
+
+
+/* INITIAL ENTRY POSITIONS */
+
+.czBehindStack.czBehindWaiting .czBehindPhoto {
+    opacity: 0;
+    transition: none;
+}
+
+
+/* FIRST PHOTO FROM LEFT */
+
+.czBehindStack.czBehindWaiting
+.czBehindPhoto:nth-child(1) {
+
+    transform:
+        translateX(calc(-50% - 100vw))
+        rotate(-30deg);
+}
+
+
+/* SECOND PHOTO FROM RIGHT */
+
+.czBehindStack.czBehindWaiting
+.czBehindPhoto:nth-child(2) {
+
+    transform:
+        translateX(calc(-50% + 100vw))
+        rotate(30deg);
+}
+
+
+/* THIRD PHOTO FROM BOTTOM */
+
+.czBehindStack.czBehindWaiting
+.czBehindPhoto:nth-child(3) {
+
+    transform:
+        translateX(-50%)
+        translateY(250px)
+        rotate(-15deg);
+}
+
+
+/* ENTRY ANIMATION SPEED */
+
+.czBehindStack.czBehindEntering
+.czBehindPhoto {
+
+    transition:
+        transform 1.1s cubic-bezier(.16,1,.3,1),
+        opacity .65s ease;
+}
+
+.czBehindStack.czBehindEntering
+.czBehindPhoto:nth-child(1) {
+    transition-delay: .20s;
+}
+
+.czBehindStack.czBehindEntering
+.czBehindPhoto:nth-child(2) {
+    transition-delay: .10s;
+}
+
+.czBehindStack.czBehindEntering
+.czBehindPhoto:nth-child(3) {
+    transition-delay: 0s;
+}
+
+
+/* SWIPE TEXT */
+
+.czBehindSwipeText {
+    text-align: center;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    color: #777777;
+
+    margin: 0;
+}
+
+.czBehindSwipeText span {
+    display: inline-block;
+    margin-left: 4px;
+
+    animation: czBehindHint 1.8s ease-in-out infinite;
+}
+
+@keyframes czBehindHint {
+
+    0%, 100% {
+        transform: translateX(-3px);
+    }
+
+    50% {
+        transform: translateX(3px);
+    }
+
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .czBehindSection {
+        padding: 25px 15px 20px;
+    }
+
+    .czBehindHeading {
+        font-size: 26px;
+        letter-spacing: -1px;
+        margin-bottom: 10px;
+    }
+
+    .czBehindStack {
+        height: 285px;
+        max-width: 380px;
+    }
+
+    .czBehindPhoto {
+        top: 18px;
+
+        width: 76%;
+        height: 230px;
+
+        padding: 9px 9px 0;
+    }
+
+    .czBehindPhoto img {
+        height: calc(100% - 40px);
+    }
+
+    .czBehindCaption {
+        height: 40px;
+        font-size: 19px;
+    }
+
+    .czBehindSwipeText {
+        font-size: 11px;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .czBehindPhoto {
+        transition: none !important;
+    }
+
+    .czBehindSwipeText span {
+        animation: none !important;
+    }
+
+}
+
+</style>
+
 
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap"
       rel="stylesheet">
@@ -2579,7 +2905,7 @@ body {
     <div class="czBehindStack"
          id="czBehindStack"
          tabindex="0"
-         aria-label="Company photo gallery. Use left and right arrow keys to explore.">
+         aria-label="Company photo gallery. Use arrow keys to explore.">
 
 
         <!-- PHOTO 01 -->
@@ -2631,7 +2957,9 @@ body {
 
 
     <div class="czBehindSwipeText">
+
         Swipe to explore our world <span>↔</span>
+
     </div>
 
 </section>
@@ -2653,7 +2981,9 @@ body {
 
     if (total < 2) return;
 
+
     let active = 0;
+
     let startX = 0;
     let startY = 0;
     let moveX = 0;
@@ -2661,14 +2991,16 @@ body {
     let dragging = false;
     let horizontal = false;
     let busy = false;
+
     let pointerId = null;
+    let entering = false;
 
     const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     );
 
 
-    /* UPDATE PHOTO POSITIONS */
+    /* UPDATE STACK */
 
     function updatePhotos() {
 
@@ -2711,11 +3043,11 @@ body {
     }
 
 
-    /* CHANGE FRONT PHOTO */
+    /* CHANGE PHOTO */
 
     function changePhoto(direction) {
 
-        if (busy) return;
+        if (busy || entering) return;
 
         const next =
             (active + direction + total) % total;
@@ -2732,7 +3064,8 @@ body {
 
         const front = photos[active];
 
-        const exitDirection = direction > 0 ? -1 : 1;
+        const exitDirection =
+            direction > 0 ? -1 : 1;
 
         front.style.transition =
             "transform .32s ease, opacity .32s ease";
@@ -2761,11 +3094,12 @@ body {
 
     stack.addEventListener("pointerdown", function (e) {
 
-        if (busy || dragging) return;
+        if (busy || dragging || entering) return;
 
-        if (e.pointerType === "mouse" && e.button !== 0) {
-            return;
-        }
+        if (
+            e.pointerType === "mouse" &&
+            e.button !== 0
+        ) return;
 
         if (!e.target.closest(".czBehindFront")) return;
 
@@ -2788,16 +3122,21 @@ body {
 
     stack.addEventListener("pointermove", function (e) {
 
-        if (!dragging || busy ||
-            e.pointerId !== pointerId) return;
+        if (
+            !dragging ||
+            busy ||
+            e.pointerId !== pointerId
+        ) return;
 
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
 
         if (!horizontal) {
 
-            if (Math.abs(dy) > 10 &&
-                Math.abs(dy) > Math.abs(dx)) {
+            if (
+                Math.abs(dy) > 10 &&
+                Math.abs(dy) > Math.abs(dx)
+            ) {
 
                 cancelSwipe();
                 return;
@@ -2828,8 +3167,10 @@ body {
 
     stack.addEventListener("pointerup", function (e) {
 
-        if (!dragging ||
-            e.pointerId !== pointerId) return;
+        if (
+            !dragging ||
+            e.pointerId !== pointerId
+        ) return;
 
         dragging = false;
 
@@ -2904,12 +3245,16 @@ body {
     });
 
 
-    /* SCROLL FAN REVEAL ANIMATION */
+    /* LEFT AND RIGHT SCROLL ENTRY */
 
-    if ("IntersectionObserver" in window &&
-        !reducedMotion.matches) {
+    if (
+        "IntersectionObserver" in window &&
+        !reducedMotion.matches
+    ) {
 
         stack.classList.add("czBehindWaiting");
+
+        entering = true;
 
         const observer = new IntersectionObserver(
 
@@ -2919,9 +3264,27 @@ body {
 
                     if (entry.isIntersecting) {
 
-                        stack.classList.remove(
-                            "czBehindWaiting"
+                        stack.classList.add(
+                            "czBehindEntering"
                         );
+
+                        requestAnimationFrame(function () {
+
+                            stack.classList.remove(
+                                "czBehindWaiting"
+                            );
+
+                        });
+
+                        setTimeout(function () {
+
+                            stack.classList.remove(
+                                "czBehindEntering"
+                            );
+
+                            entering = false;
+
+                        }, 1400);
 
                         observer.unobserve(stack);
 
@@ -2932,7 +3295,7 @@ body {
             },
 
             {
-                threshold: 0.15
+                threshold: 0.20
             }
 
         );
@@ -2949,6 +3312,7 @@ body {
 })();
 
 </script>
+
 <script>
 
 (function () {
