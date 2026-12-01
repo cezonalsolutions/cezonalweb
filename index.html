@@ -3449,7 +3449,470 @@ body {
 
 </style>
 
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
+<style>
+
+/* INSTAGRAM MAIN SECTION */
+
+.czReelsSection {
+    width: 100%;
+    padding: 25px 0;
+
+    background: #FFFFFF;
+
+    font-family: 'DM Sans', sans-serif;
+
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+
+/* TOP HEADING */
+
+.czReelsHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 20px;
+    margin-bottom: 18px;
+}
+
+.czReelsHeading {
+    font-size: clamp(24px, 5vw, 40px);
+    font-weight: 700;
+    letter-spacing: -1px;
+
+    color: #17231B;
+    margin: 0;
+}
+
+.czReelsHeading span {
+    color: #FF007F;
+}
+
+.czReelsProfile {
+    font-size: 27px;
+    color: #E1306C;
+    text-decoration: none;
+}
+
+
+/* HORIZONTAL SCROLL */
+
+.czReelsScroll {
+    width: 100%;
+
+    display: flex;
+    align-items: stretch;
+
+    gap: 12px;
+    padding: 0 15px 10px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x proximity;
+    scroll-padding-left: 15px;
+
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    box-sizing: border-box;
+}
+
+.czReelsScroll::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* INDIVIDUAL REEL BOX */
+
+.czReelCard {
+    position: relative;
+
+    flex: 0 0 340px;
+    width: 340px;
+    min-height: 580px;
+
+    background: #F7F7F7;
+
+    border: 1px solid #EEEEEE;
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    scroll-snap-align: start;
+    box-sizing: border-box;
+}
+
+
+/* INSTAGRAM EMBED */
+
+.czReelCard .instagram-media {
+    width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.czReelCard iframe {
+    display: block;
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    border: none !important;
+}
+
+
+/* REEL LOADING VIEW */
+
+.czReelPlaceholder {
+    width: 100%;
+    min-height: 580px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    background: #F8F4FA;
+    color: #777777;
+
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.czReelPlaceholder i {
+    font-size: 35px;
+    color: #E1306C;
+}
+
+
+/* SWIPE TEXT */
+
+.czReelsHint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 12px;
+
+    font-size: 12px;
+    font-weight: 500;
+    color: #888888;
+}
+
+.czReelsHint i {
+    animation: czReelsSwipe 1.8s ease-in-out infinite;
+}
+
+@keyframes czReelsSwipe {
+
+    0%, 100% {
+        transform: translateX(-3px);
+    }
+
+    50% {
+        transform: translateX(3px);
+    }
+
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .czReelsSection {
+        padding: 20px 0;
+    }
+
+    .czReelsHeader {
+        padding: 0 15px;
+        margin-bottom: 14px;
+    }
+
+    .czReelsScroll {
+        gap: 10px;
+    }
+
+    .czReelCard {
+        flex: 0 0 328px;
+        width: 328px;
+
+        border-radius: 15px;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .czReelsHint i {
+        animation: none;
+    }
+
+}
+
+</style>
+
+
+<section class="czReelsSection">
+
+
+    <!-- HEADING -->
+
+    <div class="czReelsHeader">
+
+        <h2 class="czReelsHeading">
+
+            Beyond the <span>Screen.</span>
+
+        </h2>
+
+
+        <a class="czReelsProfile"
+           href="https://www.instagram.com/cezonal_solutions_pvt_ltd/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Follow us on Instagram">
+
+            <i class="fa-brands fa-instagram"></i>
+
+        </a>
+
+    </div>
+
+
+    <!-- REELS CONTAINER -->
+
+    <div class="czReelsScroll" id="czReelsScroll">
+
+    </div>
+
+
+    <!-- SWIPE INDICATOR -->
+
+    <div class="czReelsHint">
+
+        Swipe to explore
+
+        <i class="fa-solid fa-arrows-left-right"></i>
+
+    </div>
+
+
+</section>
+
+
+<script>
+
+(function () {
+
+
+    /* ONLY 5 INSTAGRAM REELS */
+
+    const reels = [
+
+        "https://www.instagram.com/reel/DZPPcAGPJy4/",
+
+        "https://www.instagram.com/reel/DbTRSnbv4d-/",
+
+        "https://www.instagram.com/reel/DbgGytFvcM1/",
+
+        "https://www.instagram.com/reel/Dd9NMf8oRTa/",
+
+        "https://www.instagram.com/reel/DeCHMJiMF9h/"
+
+    ];
+
+
+    const container =
+        document.getElementById("czReelsScroll");
+
+    if (!container) return;
+
+
+    /* CREATE REEL BOXES */
+
+    reels.forEach(function (url, index) {
+
+
+        const card = document.createElement("article");
+
+        card.className = "czReelCard";
+
+
+        const embed = document.createElement("blockquote");
+
+        embed.className = "instagram-media";
+
+
+        embed.setAttribute(
+            "data-instgrm-permalink",
+            url
+        );
+
+        embed.setAttribute(
+            "data-instgrm-version",
+            "14"
+        );
+
+
+        /* LOADING VIEW AND FALLBACK LINK */
+
+        const link = document.createElement("a");
+
+        link.className = "czReelPlaceholder";
+
+        link.href = url;
+
+        link.target = "_blank";
+
+        link.rel = "noopener noreferrer";
+
+
+        link.innerHTML = `
+
+            <i class="fa-brands fa-instagram"></i>
+
+            <span>Watch Reel ${index + 1}</span>
+
+        `;
+
+
+        embed.appendChild(link);
+
+        card.appendChild(embed);
+
+        container.appendChild(card);
+
+
+    });
+
+
+    /* LOAD INSTAGRAM PLAYER */
+
+    function loadInstagramReels() {
+
+
+        if (window.instgrm && window.instgrm.Embeds) {
+
+            window.instgrm.Embeds.process();
+
+            return;
+
+        }
+
+
+        let script = document.querySelector(
+
+            'script[src="https://www.instagram.com/embed.js"]'
+
+        );
+
+
+        function processEmbeds() {
+
+            if (window.instgrm && window.instgrm.Embeds) {
+
+                window.instgrm.Embeds.process();
+
+            }
+
+        }
+
+
+        if (!script) {
+
+            script = document.createElement("script");
+
+            script.src =
+                "https://www.instagram.com/embed.js";
+
+            script.async = true;
+
+
+            script.addEventListener(
+                "load",
+                processEmbeds,
+                { once: true }
+            );
+
+
+            document.body.appendChild(script);
+
+
+        } else {
+
+            script.addEventListener(
+                "load",
+                processEmbeds,
+                { once: true }
+            );
+
+        }
+
+    }
+
+
+    /* LAZY LOAD INSTAGRAM REELS */
+
+    if ("IntersectionObserver" in window) {
+
+
+        const observer = new IntersectionObserver(
+
+            function (entries) {
+
+                entries.forEach(function (entry) {
+
+                    if (entry.isIntersecting) {
+
+                        loadInstagramReels();
+
+                        observer.disconnect();
+
+                    }
+
+                });
+
+            },
+
+            {
+                rootMargin: "300px"
+            }
+
+        );
+
+
+        observer.observe(container);
+
+
+    } else {
+
+        loadInstagramReels();
+
+    }
+
+
+})();
+
+</script>
 <section class="czFooterImage">
 
     <img src="fotter.webp"
