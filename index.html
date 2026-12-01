@@ -832,6 +832,529 @@ body {
     </h2>
 
 </section>
+<style>
+
+/* PROCESS MAIN SECTION */
+
+.czProcessSection {
+    width: 100%;
+    padding: 15px 20px 40px;
+
+    background: #FFFFFF;
+    font-family: 'DM Sans', sans-serif;
+}
+
+
+/* STACK CONTAINER */
+
+.czProcessStack {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+
+/* INDIVIDUAL STACK CARD */
+
+.czProcessCard {
+    position: sticky;
+    top: calc(20px + var(--step) * 8px);
+
+    width: 100%;
+    min-height: 250px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    padding: 30px;
+
+    background: #F3F6F3;
+    border-radius: 22px;
+
+    z-index: calc(var(--step) + 1);
+}
+
+
+/* DIFFERENT LIGHT BACKGROUNDS */
+
+.czProcessCard:nth-child(1) {
+    background: #EDF5EC;
+}
+
+.czProcessCard:nth-child(2) {
+    background: #F5F0E6;
+}
+
+.czProcessCard:nth-child(3) {
+    background: #EDF0FA;
+}
+
+.czProcessCard:nth-child(4) {
+    background: #E6F3F3;
+}
+
+.czProcessCard:nth-child(5) {
+    background: #F5EAF1;
+}
+
+.czProcessCard:nth-child(6) {
+    background: #FFF1DD;
+}
+
+.czProcessCard:nth-child(7) {
+    background: #E4F2E8;
+}
+
+
+/* LEFT TEXT AREA */
+
+.czProcessText {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* STEP NUMBER */
+
+.czProcessNumber {
+    font-size: 12px;
+    font-weight: 600;
+
+    color: #07852D;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 12px;
+}
+
+
+/* STEP HEADING */
+
+.czProcessTitle {
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: 700;
+
+    color: #17231B;
+
+    letter-spacing: -.05em;
+    line-height: 1.1;
+
+    margin-bottom: 12px;
+}
+
+
+/* DESCRIPTION */
+
+.czProcessDescription {
+    max-width: 340px;
+
+    font-size: 15px;
+    font-weight: 400;
+
+    color: #626862;
+
+    line-height: 1.5;
+}
+
+
+/* RIGHT IMAGE AREA */
+
+.czProcessImage {
+    flex: 0 0 40%;
+
+    width: 40%;
+    height: 210px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.czProcessImage img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+
+/* SCROLL REVEAL ANIMATION */
+
+.czProcessCard.czProcessVisible .czProcessText {
+    animation: czProcessTextIn .65s
+        cubic-bezier(.22,1,.36,1) both;
+}
+
+.czProcessCard.czProcessVisible .czProcessImage {
+    animation: czProcessImageIn .8s
+        cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes czProcessTextIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes czProcessImageIn {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .czProcessSection {
+        padding: 10px 12px 30px;
+    }
+
+    .czProcessStack {
+        gap: 14px;
+    }
+
+    .czProcessCard {
+        top: calc(12px + var(--step) * 6px);
+
+        min-height: 190px;
+
+        padding: 18px 15px;
+        gap: 8px;
+
+        border-radius: 18px;
+    }
+
+    .czProcessNumber {
+        font-size: 10px;
+        margin-bottom: 8px;
+    }
+
+    .czProcessTitle {
+        font-size: clamp(21px, 6.2vw, 32px);
+        margin-bottom: 8px;
+
+        overflow-wrap: anywhere;
+    }
+
+    .czProcessDescription {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .czProcessImage {
+        flex-basis: 38%;
+        width: 38%;
+        height: 145px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .czProcessText,
+    .czProcessImage {
+        animation: none !important;
+    }
+
+    .czProcessCard {
+        position: relative;
+        top: auto;
+    }
+}
+
+</style>
+
+
+<section class="czProcessSection">
+
+    <div class="czProcessStack">
+
+
+        <!-- STEP 01 : IDEA -->
+
+        <article class="czProcessCard" style="--step:0">
+
+            <div class="czProcessText">
+
+                <div class="czProcessNumber">
+                    STEP 01
+                </div>
+
+                <h2 class="czProcessTitle">
+                    Idea
+                </h2>
+
+                <p class="czProcessDescription">
+                    Every innovation begins with an idea.
+                    We turn possibilities into opportunities.
+                </p>
+
+            </div>
+
+            <div class="czProcessImage">
+                <img src="process/1.png"
+                     alt="Idea">
+            </div>
+
+        </article>
+
+
+        <!-- STEP 02 : PLANNING -->
+
+        <article class="czProcessCard" style="--step:1">
+
+            <div class="czProcessText">
+
+                <div class="czProcessNumber">
+                    STEP 02
+                </div>
+
+                <h2 class="czProcessTitle">
+                    Planning
+                </h2>
+
+                <p class="czProcessDescription">
+                    We create a clear roadmap to turn
+                    ideas into successful products.
+                </p>
+
+            </div>
+
+            <div class="czProcessImage">
+                <img src="process/2.png"
+                     alt="Planning">
+            </div>
+
+        </article>
+
+
+        <!-- STEP 03 : DESIGN -->
+
+        <article class="czProcessCard" style="--step:2">
+
+            <div class="czProcessText">
+
+                <div class="czProcessNumber">
+                    STEP 03
+                </div>
+
+                <h2 class="czProcessTitle">
+                    Design
+                </h2>
+
+                <p class="czProcessDescription">
+                    We design simple, beautiful and
+                    meaningful digital experiences.
+                </p>
+
+            </div>
+
+            <div class="czProcessImage">
+                <img src="process/3.png"
+                     alt="Design">
+            </div>
+
+        </article>
+
+
+        <!-- STEP 04 : DEVELOPMENT -->
+
+        <article class="czProcessCard" style="--step:3">
+
+            <div class="czProcessText">
+
+                <div class="czProcessNumber">
+                    STEP 04
+                </div>
+
+                <h2 class="czProcessTitle">
+                    Development
+                </h2>
+
+                <p class="czProcessDescription">
+                    We transform designs into powerful,
+                    reliable software applications.
+                </p>
+
+            </div>
+
+            <div class="czProcessImage">
+                <img src="process/4.png"
+                     alt="Development">
+            </div>
+
+        </article>
+
+
+        <!-- STEP 05 : TESTING -->
+
+        <article class="czProcessCard" style="--step:4">
+
+            <div class="czProcessText">
+
+                <div class="czProcessNumber">
+                    STEP 05
+                </div>
+
+                <h2 class="czProcessTitle">
+                    Testing
+                </h2>
+
+                <p class="czProcessDescription">
+                    We test every detail for quality,
+                    security and smooth performance.
+                </p>
+
+            </div>
+
+            <div class="czProcessImage">
+                <img src="process/5.png"
+                     alt="Testing">
+            </div>
+
+        </article>
+
+
+        <!-- STEP 06 : LAUNCH -->
+
+        <article class="czProcessCard" style="--step:5">
+
+            <div class="czProcessText">
+
+                <div class="czProcessNumber">
+                    STEP 06
+                </div>
+
+                <h2 class="czProcessTitle">
+                    Launch
+                </h2>
+
+                <p class="czProcessDescription">
+                    We bring our technology into
+                    the real world.
+                </p>
+
+            </div>
+
+            <div class="czProcessImage">
+                <img src="process/6.png"
+                     alt="Launch">
+            </div>
+
+        </article>
+
+
+        <!-- STEP 07 : OPERATIONS -->
+
+        <article class="czProcessCard" style="--step:6">
+
+            <div class="czProcessText">
+
+                <div class="czProcessNumber">
+                    STEP 07
+                </div>
+
+                <h2 class="czProcessTitle">
+                    Operations
+                </h2>
+
+                <p class="czProcessDescription">
+                    We run, maintain, improve and
+                    scale our digital platforms.
+                </p>
+
+            </div>
+
+            <div class="czProcessImage">
+                <img src="process/7.png"
+                     alt="Operations">
+            </div>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+<script>
+
+(function () {
+
+    const cards = document.querySelectorAll(
+        ".czProcessCard"
+    );
+
+    if (!cards.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+        return;
+    }
+
+    const observer = new IntersectionObserver(
+
+        function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add(
+                        "czProcessVisible"
+                    );
+
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.15
+        }
+
+    );
+
+    cards.forEach(function (card) {
+        observer.observe(card);
+    });
+
+})();
+
+</script>
 <script>
 
 /* SMOOTH VERTICAL SCROLL ANIMATION */
